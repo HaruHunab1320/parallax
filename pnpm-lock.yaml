@@ -1050,8 +1050,8 @@ importers:
         specifier: ^1.31.0
         version: 1.32.1(zod@3.25.76)
       coding-agent-adapters:
-        specifier: ^0.18.0
-        version: 0.18.0
+        specifier: 0.18.1
+        version: 0.18.1
       git-workspace-service:
         specifier: ^0.5.0
         version: 0.5.0(@octokit/auth-app@8.3.1)(@octokit/rest@22.0.1)
@@ -1065,8 +1065,8 @@ importers:
         specifier: ^13.1.3
         version: 13.1.3
       pty-manager:
-        specifier: ^1.12.1
-        version: 1.12.1
+        specifier: 1.12.4
+        version: 1.12.4
       uuid:
         specifier: ^11.1.1
         version: 11.1.1
@@ -6719,8 +6719,8 @@ packages:
     resolution: {integrity: sha512-FmYpMPQRh8YiK0vC4gY1WW82Sjj1w4TJSdGmZDg0qIe81nxAHe6rzSVy4VTVCeHYonpKvaxCOcTOnCZXjYGH/A==}
     engines: {node: '>=18.0.0'}
 
-  coding-agent-adapters@0.18.0:
-    resolution: {integrity: sha512-qdlOcORSLok0HdTQpW+DU6n+X4Ap8PcVOVeWTnCrhYJ8Jwt6oJ9SgPIjxzmWqW/Ge8l5VTAOTNhsiuC5adwTNw==}
+  coding-agent-adapters@0.18.1:
+    resolution: {integrity: sha512-mG7leypqgspA/Qw8ECpk4NsxbjApey1C5VRNV35SGYw7dC2E3HHF41Qp5XlmuGdS1NkasUprdgFC0acJ5efhrA==}
     engines: {node: '>=18.0.0'}
 
   collapse-white-space@2.1.0:
@@ -10974,6 +10974,11 @@ packages:
 
   pty-manager@1.12.1:
     resolution: {integrity: sha512-EqoGGiPesxryvS1mh7WB9PeM794Rv3ARWylfa0ocl0IYdwqVuX+JdkBry/bf2owjSYE4/RuiROb9YhYnylP6tw==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+  pty-manager@1.12.4:
+    resolution: {integrity: sha512-LBpqr30ETVqN15qiZ70pHmBpGZ6CC+FS/tZ6A1mMrbV9qm9/k/+1Yb77IrK9QfcFWXzEHd25cJvx/Ts63aMyhw==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -19440,7 +19445,7 @@ snapshots:
       adapter-types: 0.2.1
       pino: 9.14.0
 
-  coding-agent-adapters@0.18.0:
+  coding-agent-adapters@0.18.1:
     dependencies:
       adapter-types: 0.2.1
       pino: 9.14.0
@@ -24565,6 +24570,11 @@ snapshots:
       pty-manager: 1.12.1
 
   pty-manager@1.12.1:
+    dependencies:
+      adapter-types: 0.2.1
+      node-pty: 1.1.0
+
+  pty-manager@1.12.4:
     dependencies:
       adapter-types: 0.2.1
       node-pty: 1.1.0
