@@ -1,0 +1,58 @@
+---
+import SiteFooter from './SiteFooter.astro';
+import { navLinks } from './navigation';
+import '../src/css/custom.css';
+interface Props { title: string; description?: string; path: string }
+const { title, description, path } = Astro.props;
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/img/favicon.ico" />
+    {description && <meta name="description" content={description} />}
+    <script is:inline>
+      let scheme = 'light';
+      try { scheme = localStorage.getItem('starlight-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+      if (scheme === 'auto') scheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = scheme;
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#__docusaurus_skipToContent_fallback">Skip to main content</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/" aria-label="Parallax home">
+        <img class="light-mode-only" src="/img/parallax-LIGHT-no-text.png" alt="Parallax Logo" />
+        <img class="dark-mode-only" src="/img/parallax-DARK.png" alt="Parallax Logo" />
+      </a>
+      {navLinks.map(([label, href]) => <a href={href}>{label}</a>)}
+      <button type="button" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+    </nav>
+    <main id="__docusaurus_skipToContent_fallback"><slot /></main>
+    <SiteFooter />
+    <script>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('starlight-theme', next); } catch {}
+      });
+    </script>
+  </body>
+</html>
+<style is:global>
+  *,*::before,*::after { box-sizing:border-box; }
+  body { margin:0; color:var(--ifm-color-content); background:var(--ifm-background-color); font:16px/1.6 system-ui,sans-serif; }
+  .top-nav { display:flex; align-items:center; flex-wrap:wrap; gap:1.1rem; min-height:60px; padding:.5rem 1.25rem; border-bottom:1px solid var(--ifm-color-emphasis-200); }
+  .top-nav img { width:auto; height:32px; vertical-align:middle; }
+  .top-nav a { color:inherit; text-decoration:none; font-weight:600; }
+  .top-nav a:hover { color:var(--ifm-color-primary); }
+  .top-nav button, .code-file button { background:var(--ifm-background-surface-color); color:inherit; border:1px solid var(--ifm-color-emphasis-300); border-radius:.4rem; min-height:2rem; padding:.2rem .7rem; cursor:pointer; font:inherit; font-size:.85rem; }
+  .top-nav button { margin-left:auto; }
+  .skip { position:absolute; transform:translateY(-150%); background:var(--ifm-background-color); z-index:2; }
+  .skip:focus { transform:none; }
+  .not-found { max-width:74rem; margin:5rem auto; padding:0 1rem; }
+</style>

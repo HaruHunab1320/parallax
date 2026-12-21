@@ -358,6 +358,73 @@ describe('HTTP authorization boundary', () => {
   });
 });
 
+describe('HTTP validation contracts', () => {
+  it('stores sparse API-key permissions and accepts an ISO expiry with a compact offset', async () => {
+    const permissions = { patterns: ['read'] };
+    const response = await request(app)
+      .post('/api/users/viewer/api-keys')
+      .set('Authorization', `Bearer ${token()}`)
+      .send({
+        name: 'restricted',
+        permissions,
+        expiresAt: '2099-01-02T03:04+0530',
+      });
+    expect(response.status).toBe(201);
+    expect(prisma.apiKey.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          permissions,
+          expiresAt: new Date('2099-01-01T21:34:00Z'),
+        }),
+      })
+    );
+  });
+
+  it('keeps strict auth and API-key validation error envelopes', async () => {
+    const auth = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'viewer@example.com', password: 'example', extra: true });
+    expect(auth.status).toBe(400);
+    expect(auth.body).toEqual({
+      error: 'Invalid request',
+      code: 'INVALID_INPUT',
+    });
+
+    const key = await request(app)
+      .post('/api/users/viewer/api-keys')
+      .set('Authorization', `Bearer ${token()}`)
+      .send({ name: 'restricted', permissions: { typo: ['read'] } });
+    expect(key.status).toBe(400);
+    expect(key.body).toEqual({
+      error: 'Invalid request',
+      code: 'INVALID_INPUT',
+      details: {
+        formErrors: [],
+        fieldErrors: { permissions: [expect.any(String)] },
+      },
+    });
+    expect(prisma.apiKey.create).not.toHaveBeenCalled();
+  });
+
+  it('coerces valid user pagination and rejects a noninteger limit before querying', async () => {
+    const authorization = `Bearer ${token('admin')}`;
+    const valid = await request(app)
+      .get('/api/users?limit=2&offset=3')
+      .set('Authorization', authorization);
+    expect(valid.status).toBe(200);
+    expect(prisma.user.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ take: 2, skip: 3 })
+    );
+    prisma.user.findMany.mockClear();
+    const invalid = await request(app)
+      .get('/api/users?limit=2.5')
+      .set('Authorization', authorization);
+    expect(invalid.status).toBe(400);
+    expect(invalid.body).toEqual({ error: 'Invalid query' });
+    expect(prisma.user.findMany).not.toHaveBeenCalled();
+  });
+});
+
 describe('Authentication and password migration', () => {
   it('hashes passwords using scrypt with unique salts and safely rejects malformed records', async () => {
     const password = randomBytes(16).toString('hex');

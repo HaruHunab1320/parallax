@@ -36,6 +36,62 @@ jobs:
       - name: pnpm verify
         run: pnpm verify
 
+  parallax-runtime-linux:
+    name: Parallax runtime native PTY (Linux x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          architecture: x64
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: false
+          run_install: false
+      - name: Materialize the frozen runtime dependency graph
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'Source: %s\n' "$GITHUB_SHA"
+          test "$(node -v)" = v24.20.0
+          test "$(node -p 'process.platform + "/" + process.arch')" = linux/x64
+          test "$(pnpm -v)" = 10.11.0
+          if [[ -e node_modules || -L node_modules ]]; then
+            printf '%s\n' 'node_modules already exists; refusing a non-fresh install' >&2
+            exit 1
+          fi
+          store="$(mktemp -d "$RUNNER_TEMP/parallax-store.XXXXXXXX")"
+          lock_before="$(sha256sum pnpm-lock.yaml)"
+          pnpm --filter parallax-agent-runtime... install --frozen-lockfile --ignore-scripts \
+            --store-dir "$store" --package-import-method=copy --config.side-effects-cache=false
+          test "$(sha256sum pnpm-lock.yaml)" = "$lock_before"
+      - name: Build node-pty and exercise actual CJS and ESM runtime PTYs offline
+        shell: bash
+        run: |
+          headers="$(dirname "$(dirname "$(command -v node)")")"
+          for tool in python3 make g++ timeout; do
+            if ! command -v "$tool" >/dev/null; then
+              printf 'Missing required tool: %s\n' "$tool" >&2
+              exit 1
+            fi
+          done
+          test -f "$headers/include/node/node.h"
+          scratch="$(mktemp -d "$RUNNER_TEMP/parallax-native.XXXXXXXX")"
+          mkdir "$scratch/home" "$scratch/tmp"
+          sudo --non-interactive /usr/bin/unshare --net -- \
+            /usr/bin/setpriv --reuid "$(id -u)" --regid "$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/env -i HOME="$scratch/home" TMPDIR="$scratch/tmp" PATH="$PATH" CI=true \
+            TERM=xterm-256color npm_config_nodedir="$headers" npm_config_offline=true \
+            npm_config_side_effects_cache=false \
+            /bin/sh packages/parallax-agent-runtime/test/qualification/verify-linux.sh
+
   python-sdk:
     name: Python SDK
     runs-on: ubuntu-latest

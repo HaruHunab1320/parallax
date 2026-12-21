@@ -9,7 +9,11 @@ import type {
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type GetThreadInput, GetThreadInputSchema } from './schemas.js';
 
-export const GET_THREAD_TOOL = {
+export const GET_THREAD_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof GetThreadInputSchema;
+} = {
   name: 'get_thread',
   description:
     'Get detailed information about a specific managed thread by ID.',

@@ -1,0 +1,10 @@
+import { AgentManager, ensurePty, type AgentConfig, type AgentHandle } from '../../dist/index.mjs';
+import { ClaudeAdapter } from 'coding-agent-adapters';
+import { PTYManager } from 'pty-manager';
+declare const manager: AgentManager;
+const config: AgentConfig = {name: 'fixture', type: 'claude', capabilities: [], inheritProcessEnv: false};
+const handle: Promise<AgentHandle> = manager.spawn(config);
+const registered = new PTYManager();
+registered.registerAdapter(new ClaudeAdapter());
+const preflight: (log?: (message: string) => void) => void = ensurePty;
+export { config, handle, preflight, registered };

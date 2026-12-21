@@ -6,7 +6,11 @@ import type { AgentMetrics } from '@parallaxai/runtime-interface';
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type MetricsInput, MetricsInputSchema } from './schemas.js';
 
-export const METRICS_TOOL = {
+export const METRICS_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof MetricsInputSchema;
+} = {
   name: 'metrics',
   description: 'Get resource metrics for an agent (CPU, memory, uptime, etc.).',
   inputSchema: MetricsInputSchema,

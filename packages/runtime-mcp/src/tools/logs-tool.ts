@@ -5,7 +5,11 @@
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type LogsInput, LogsInputSchema } from './schemas.js';
 
-export const LOGS_TOOL = {
+export const LOGS_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof LogsInputSchema;
+} = {
   name: 'logs',
   description: 'Get terminal output logs from an agent.',
   inputSchema: LogsInputSchema,

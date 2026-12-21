@@ -50,24 +50,24 @@ export function createAuthRouter(
       res.status(429).json({ error: 'Too many authentication requests' });
       return;
     }
-    const shapes: Record<string, z.ZodTypeAny> = {
+    const shapes: Record<string, z.ZodType> = {
       '/register': z
         .object({
-          email: z.string().email(),
+          email: z.email(),
           password: z.string().min(1).max(1024),
           name: z.string().max(200).optional(),
         })
         .strict(),
       '/login': z
         .object({
-          email: z.string().email(),
+          email: z.email(),
           password: z.string().min(1).max(1024),
         })
         .strict(),
       '/refresh': z
         .object({ refreshToken: z.string().min(1).max(8192) })
         .strict(),
-      '/forgot-password': z.object({ email: z.string().email() }).strict(),
+      '/forgot-password': z.object({ email: z.email() }).strict(),
       '/reset-password': z
         .object({
           token: z.string().min(1).max(256),

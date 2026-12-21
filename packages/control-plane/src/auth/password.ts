@@ -21,8 +21,8 @@ export const passwordSchema = z
   .string()
   .min(8)
   .max(1024)
-  .regex(/[a-zA-Z]/, 'Password must contain a letter')
-  .regex(/\d/, 'Password must contain a number')
+  .regex(/[a-zA-Z]/, { error: 'Password must contain a letter' })
+  .regex(/\d/, { error: 'Password must contain a number' })
   .describe('Password, 8–1024 characters including a letter and a number');
 
 async function deriveKey(password: string, salt: string): Promise<Buffer> {

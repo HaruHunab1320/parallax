@@ -1,0 +1,16 @@
+---
+import { footerLinks } from './navigation';
+---
+<footer class="parallax-footer">
+  <div class="parallax-footer-grid">
+    {footerLinks.map(({title, links}) => <div><strong>{title}</strong><ul>{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul></div>)}
+  </div>
+  <p>Copyright © {new Date().getFullYear()} Parallax.</p>
+</footer>
+<style>
+  .parallax-footer { background:#111927; color:white; padding:2rem max(1.25rem, calc((100% - 72rem)/2)); }
+  .parallax-footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(8rem,1fr)); gap:1.5rem; }
+  ul { padding:0; margin:.5rem 0; list-style:none; }
+  a { color:inherit; }
+  p { text-align:center; margin:1.25rem 0 0; }
+</style>

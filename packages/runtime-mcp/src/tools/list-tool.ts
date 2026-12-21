@@ -6,7 +6,11 @@ import type { AgentFilter, AgentHandle } from '@parallaxai/runtime-interface';
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type ListInput, ListInputSchema } from './schemas.js';
 
-export const LIST_TOOL = {
+export const LIST_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof ListInputSchema;
+} = {
   name: 'list',
   description:
     'List agents with optional filtering by status, type, role, or capabilities.',

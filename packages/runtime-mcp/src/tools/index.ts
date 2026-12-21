@@ -86,7 +86,21 @@ import { STOP_TOOL } from './stop-tool.js';
 /**
  * All available tools
  */
-export const ALL_TOOLS = [
+export const ALL_TOOLS: readonly [
+  typeof SPAWN_TOOL,
+  typeof STOP_TOOL,
+  typeof LIST_TOOL,
+  typeof GET_TOOL,
+  typeof SEND_TOOL,
+  typeof LOGS_TOOL,
+  typeof METRICS_TOOL,
+  typeof HEALTH_TOOL,
+  typeof SPAWN_THREAD_TOOL,
+  typeof STOP_THREAD_TOOL,
+  typeof LIST_THREADS_TOOL,
+  typeof GET_THREAD_TOOL,
+  typeof SEND_THREAD_INPUT_TOOL,
+] = [
   SPAWN_TOOL,
   STOP_TOOL,
   LIST_TOOL,

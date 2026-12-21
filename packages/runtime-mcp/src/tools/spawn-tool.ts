@@ -6,7 +6,11 @@ import type { AgentConfig, AgentHandle } from '@parallaxai/runtime-interface';
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type SpawnInput, SpawnInputSchema } from './schemas.js';
 
-export const SPAWN_TOOL = {
+export const SPAWN_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof SpawnInputSchema;
+} = {
   name: 'spawn',
   description:
     'Create and start a new AI agent. Returns the agent handle with ID and status.',

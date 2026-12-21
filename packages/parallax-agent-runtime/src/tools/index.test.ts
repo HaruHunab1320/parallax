@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import {
   executeCleanupWorkspace,
   executeFinalizeWorkspace,
@@ -17,6 +18,29 @@ import {
   TOOL_PERMISSIONS,
   TOOLS,
 } from './index.js';
+
+it('extends the public spawn object with native Zod 4 and parses sparse rule overrides', () => {
+  const schema = z.object({ ...SpawnInputSchema.shape, tag: z.literal('job') });
+  const input = {
+    name: 'fixture',
+    type: 'custom',
+    capabilities: [],
+    env: { LANG: 'C' },
+    ruleOverrides: { first: { action: 'accept' }, second: null },
+    tag: 'job',
+  };
+  expect(z.toJSONSchema(schema, { io: 'input' })).not.toHaveProperty(
+    'additionalProperties'
+  );
+  expect(schema.parse({ ...input, extra: 'strip' })).toEqual({
+    ...input,
+    interactive: true,
+    waitForReady: true,
+  });
+  expect(
+    schema.safeParse({ ...input, ruleOverrides: { first: 42 } }).success
+  ).toBe(false);
+});
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Mock AgentManager

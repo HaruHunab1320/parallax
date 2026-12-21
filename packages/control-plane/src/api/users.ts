@@ -31,7 +31,7 @@ const scopesSchema = z
           /^(\*|patterns|agents|executions|schedules|triggers|users|api_keys|license|settings):(\*|create|read|update|delete|execute|manage)$/
         )
     ),
-    z.record(
+    z.partialRecord(
       z.enum([
         'patterns',
         'agents',
@@ -64,10 +64,7 @@ const scopesSchema = z
   );
 const createUserSchema = z
   .object({
-    email: z
-      .string()
-      .email()
-      .transform((value) => value.toLowerCase()),
+    email: z.email().transform((value) => value.toLowerCase()),
     name: z.string().max(200).optional(),
     role: roleSchema.default('viewer'),
     password: passwordSchema.optional(),
@@ -86,7 +83,13 @@ const createKeySchema = z
     name: z.string().min(1).max(200),
     expiresAt: z
       .string()
-      .datetime({ offset: true })
+      // Accept minute precision and compact offsets in API-key expiry requests.
+      .transform((value) =>
+        value
+          .replace(/([+-]\d{2})(\d{2})$/, '$1:$2')
+          .replace(/(T\d{2}:\d{2})(Z|[+-]\d{2}:\d{2})$/, '$1:00$2')
+      )
+      .pipe(z.iso.datetime({ offset: true }))
       .refine(
         (value) => new Date(value) > new Date(),
         'Expiry must be in the future'
@@ -116,13 +119,13 @@ const publicKeyFields = {
   createdAt: true,
 } as const;
 
-function validateBody(schema: z.ZodTypeAny): RequestHandler {
+function validateBody(schema: z.ZodType): RequestHandler {
   return (req, res, next) => {
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
         error: 'Invalid request',
-        details: parsed.error.flatten(),
+        details: z.flattenError(parsed.error),
         code: 'INVALID_INPUT',
       });
       return;

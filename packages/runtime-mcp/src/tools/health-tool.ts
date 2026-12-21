@@ -5,7 +5,11 @@
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { HealthInputSchema } from './schemas.js';
 
-export const HEALTH_TOOL = {
+export const HEALTH_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof HealthInputSchema;
+} = {
   name: 'health',
   description: 'Check the health status of the Parallax runtime.',
   inputSchema: HealthInputSchema,

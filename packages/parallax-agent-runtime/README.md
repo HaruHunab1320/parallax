@@ -2,6 +2,23 @@
 
 MCP server for AI agent orchestration. Enables AI assistants like Claude to spawn, manage, and coordinate multiple AI agents through the [Model Context Protocol](https://modelcontextprotocol.io).
 
+## Zod 4 migration (unreleased)
+
+The next version's exported tool schemas and enums are native Zod 4 objects,
+not compatible with Zod 3 or `zod/v3` composition. Library consumers should
+install `zod@^4.6.7`, use Zod 4 types, and replace enum `.Enum` with `.enum`.
+Use `z.input` for values before parsing and `z.output` for parsed values;
+for example, `SpawnInputSchema` supplies `waitForReady` and `interactive`
+defaults only when parsed. Its `env` remains a string-to-string record, and
+`ruleOverrides` remains a sparse record of objects or `null`.
+
+Zod 4 validation issues and generated JSON Schema are not interchangeable
+with Zod 3's. To generate input JSON Schema use
+`z.toJSONSchema(schema, { io: 'input' })`. The advertised MCP tool definitions
+are separate and unchanged. Tool executors still run their validators, so
+validation failures keep the MCP error envelope but now carry Zod 4 issue
+text. Do not parse that text as a stable API.
+
 ## Quick Start
 
 ### Claude Desktop

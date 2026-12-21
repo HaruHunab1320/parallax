@@ -5,6 +5,8 @@
 /build
 
 # Generated files
+.astro/
+.netlify/
 .docusaurus
 .cache-loader
 

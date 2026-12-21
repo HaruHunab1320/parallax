@@ -5,7 +5,11 @@
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type StopInput, StopInputSchema } from './schemas.js';
 
-export const STOP_TOOL = {
+export const STOP_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof StopInputSchema;
+} = {
   name: 'stop',
   description: 'Stop a running agent. Can force kill or gracefully shutdown.',
   inputSchema: StopInputSchema,

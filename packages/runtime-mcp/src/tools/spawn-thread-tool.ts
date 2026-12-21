@@ -10,7 +10,11 @@ import type {
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type SpawnThreadInput, SpawnThreadInputSchema } from './schemas.js';
 
-export const SPAWN_THREAD_TOOL = {
+export const SPAWN_THREAD_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof SpawnThreadInputSchema;
+} = {
   name: 'spawn_thread',
   description:
     'Create and start a new managed thread. Returns the thread handle with ID and status.',

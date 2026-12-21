@@ -6,7 +6,11 @@ import type { ThreadRuntimeProvider } from '@parallaxai/runtime-interface';
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type StopThreadInput, StopThreadInputSchema } from './schemas.js';
 
-export const STOP_THREAD_TOOL = {
+export const STOP_THREAD_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof StopThreadInputSchema;
+} = {
   name: 'stop_thread',
   description: 'Stop a running managed thread.',
   inputSchema: StopThreadInputSchema,

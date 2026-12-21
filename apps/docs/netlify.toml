@@ -1,3 +1,17 @@
 [build]
+  # Keep both host commands in the docs package, even when invoked at the workspace root.
+  base = "apps/docs"
   command = "pnpm build"
   publish = "build"
+
+# Preserve the legacy entry point without shadowing real missing paths.
+[[redirects]]
+  from = "/404.html"
+  to = "/404"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml"

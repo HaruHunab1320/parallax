@@ -1,0 +1,10 @@
+---
+import styles from '../src/pages/index.module.css';
+interface Props { title: string; description: string; icon: string; useCase?: boolean }
+const { title, description, icon, useCase = false } = Astro.props;
+---
+<div class={useCase ? styles.useCase : styles.feature}>
+  <div class={useCase ? styles.useCaseIcon : styles.featureIcon} set:html={icon} />
+  <h3 class={useCase ? undefined : styles.featureTitle}>{title}</h3>
+  <p class={useCase ? undefined : styles.featureDescription}>{description}</p>
+</div>

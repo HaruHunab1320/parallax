@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import {
   GetInputSchema,
   GetThreadInputSchema,
@@ -16,6 +17,15 @@ import {
 } from '../src/tools/schemas.js';
 
 describe('Tool Schemas', () => {
+  it('generates a native Zod 4 input JSON Schema for the public spawn schema', () => {
+    const inputSchema = z.toJSONSchema(SpawnInputSchema, { io: 'input' });
+    expect(inputSchema.properties?.env).toMatchObject({
+      type: 'object',
+      additionalProperties: { type: 'string' },
+    });
+    expect(inputSchema).not.toHaveProperty('additionalProperties');
+  });
+
   describe('SpawnInputSchema', () => {
     it('should validate valid spawn input', () => {
       const input = {

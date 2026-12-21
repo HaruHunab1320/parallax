@@ -6,7 +6,11 @@ import type { AgentMessage } from '@parallaxai/runtime-interface';
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type SendInput, SendInputSchema } from './schemas.js';
 
-export const SEND_TOOL = {
+export const SEND_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof SendInputSchema;
+} = {
   name: 'send',
   description: 'Send a message to an agent. Optionally wait for a response.',
   inputSchema: SendInputSchema,

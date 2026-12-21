@@ -1,0 +1,8 @@
+---
+const { head } = Astro.locals.starlightRoute;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path === '/docs' ? '/docs/' : path, Astro.site).href;
+---
+{head.map(({ tag: Tag, attrs, content }) => (
+  <Tag {...(Tag === 'link' && attrs?.rel === 'canonical' ? { ...attrs, href: canonical } : attrs)} set:html={content} />
+))}

@@ -1,0 +1,30 @@
+---
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+interface Props { items: StarlightRouteData['sidebar']; nested?: boolean }
+const { items, nested = false } = Astro.props;
+type Item = Props['items'][number];
+const active = (item: Item): boolean => item.type === 'link' ? item.isCurrent : item.entries.some(active);
+const firstLink = (item: Item): string | undefined => item.type === 'link' ? item.href : item.entries.map(firstLink).find(Boolean);
+---
+<ul class:list={{nested}}>
+  {items.map((item) => <li>
+    {item.type === 'link' ? (
+      <a href={item.href} aria-current={item.isCurrent ? 'page' : undefined}>{item.label}</a>
+    ) : (
+      <details open={!item.collapsed || active(item)}>
+        <summary><a href={firstLink(item)} data-category-fallback role="button">{item.label}</a></summary>
+        <Astro.self items={item.entries} nested />
+      </details>
+    )}
+  </li>)}
+</ul>
+<style>
+  ul { margin:0; padding:0; list-style:none; }
+  .nested { margin-inline-start:.55rem; padding-inline-start:.55rem; border-inline-start:1px solid var(--sl-color-gray-5); }
+  li { margin-block:.18rem; }
+  summary { cursor:pointer; padding-inline-start:.35rem; }
+  summary a { display:inline-block; font-weight:650; }
+  a { display:block; color:var(--sl-color-gray-2); text-decoration:none; padding:.32rem .45rem; border-radius:.25rem; line-height:1.4; }
+  a:hover, a:focus-visible { color:var(--sl-color-white); }
+  [aria-current='page'] { background:var(--sl-color-text-accent); color:var(--sl-color-text-invert); font-weight:650; }
+</style>
