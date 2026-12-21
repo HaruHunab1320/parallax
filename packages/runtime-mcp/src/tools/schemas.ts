@@ -65,7 +65,10 @@ export const SpawnInputShape = {
     .optional()
     .default(true)
     .describe('Wait for agent to be ready before returning'),
-  env: z.record(z.string()).optional().describe('Environment variables'),
+  env: z
+    .record(z.string(), z.string())
+    .optional()
+    .describe('Environment variables'),
   reportsTo: z.string().optional().describe('Agent ID this one reports to'),
   autoRestart: z.boolean().optional().describe('Restart on crash'),
   idleTimeout: z.number().optional().describe('Stop after N seconds idle'),
@@ -196,9 +199,12 @@ export const SpawnThreadInputShape = {
     .enum(['readonly', 'standard', 'permissive', 'autonomous'])
     .optional()
     .describe('Approval preset controlling tool permissions'),
-  env: z.record(z.string()).optional().describe('Environment variables'),
+  env: z
+    .record(z.string(), z.string())
+    .optional()
+    .describe('Environment variables'),
   metadata: z
-    .record(z.unknown())
+    .record(z.string(), z.unknown())
     .optional()
     .describe('Additional thread metadata'),
 };

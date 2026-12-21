@@ -8,6 +8,22 @@ MCP (Model Context Protocol) server for Parallax Runtime. Enables AI agents to s
 pnpm add @parallaxai/runtime-mcp
 ```
 
+### Zod 4 migration (unreleased)
+
+The next version's exported validators, raw shapes, enums, and tool definitions
+use native Zod 4. This is a breaking library API change. Install `zod@^4.6.7`
+alongside the migrated package before composing its schemas. Do not compose them
+with Zod 3 or `zod/v3`. Update generic bounds to the Zod 4 types, use `.enum`
+instead of `.Enum`, and use `z.input` for arguments and `z.output` for parsed
+values (including defaults). Record schemas now take both key and value schemas.
+
+Plain tool input objects still strip extra keys on `.parse()`. Zod issue codes,
+issue messages, and generated JSON Schema are not Zod 3 contracts. For an input
+schema, call `z.toJSONSchema(schema, { io: 'input' })`; for example, a stripping
+object no longer advertises `additionalProperties: false` in that mode.
+The MCP server advertises separately defined tool schemas and does not run
+these public parsers or apply their defaults at the RPC boundary.
+
 ## Quick Start
 
 ### Claude Desktop Configuration

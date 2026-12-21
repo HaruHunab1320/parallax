@@ -2,6 +2,13 @@
 
 All notable changes to `parallax-agent-runtime` will be documented in this file.
 
+## Unreleased
+
+- **Breaking library API:** exported validators and their TypeScript types now
+  use native Zod 4 (`^4.6.7`). See the [migration notes](./README.md#zod-4-migration-unreleased).
+  MCP tool definitions and error envelopes are unchanged; validation error
+  text now comes from Zod 4.
+
 ## [0.9.0] - 2026-10-07
 
 ### Added

@@ -48,12 +48,15 @@ export const SpawnInputSchema = z.object({
     .boolean()
     .default(true)
     .describe('Wait for agent to be ready'),
-  env: z.record(z.string()).optional().describe('Environment variables'),
+  env: z
+    .record(z.string(), z.string())
+    .optional()
+    .describe('Environment variables'),
   reportsTo: z.string().optional().describe('Agent ID this one reports to'),
   autoRestart: z.boolean().optional().describe('Restart on crash'),
   idleTimeout: z.number().optional().describe('Stop after N seconds idle'),
   ruleOverrides: z
-    .record(z.union([z.record(z.unknown()), z.null()]))
+    .record(z.string(), z.union([z.record(z.string(), z.unknown()), z.null()]))
     .optional()
     .describe(
       'Override or disable adapter auto-response rules. Keys are regex source strings; null disables the rule, objects merge into it.'

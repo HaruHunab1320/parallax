@@ -6,7 +6,11 @@ import type { AgentHandle } from '@parallaxai/runtime-interface';
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type GetInput, GetInputSchema } from './schemas.js';
 
-export const GET_TOOL = {
+export const GET_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof GetInputSchema;
+} = {
   name: 'get',
   description: 'Get detailed information about a specific agent by ID.',
   inputSchema: GetInputSchema,

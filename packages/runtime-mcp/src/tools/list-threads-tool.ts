@@ -10,7 +10,11 @@ import type {
 import type { LocalRuntime } from '@parallaxai/runtime-local';
 import { type ListThreadsInput, ListThreadsInputSchema } from './schemas.js';
 
-export const LIST_THREADS_TOOL = {
+export const LIST_THREADS_TOOL: {
+  name: string;
+  description: string;
+  inputSchema: typeof ListThreadsInputSchema;
+} = {
   name: 'list_threads',
   description:
     'List managed threads with optional filtering by execution, role, or status.',
