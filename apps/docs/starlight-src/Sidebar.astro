@@ -1,0 +1,18 @@
+---
+import DefaultMobileMenu from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import SidebarItems from './SidebarItems.astro';
+const route = Astro.locals.starlightRoute;
+---
+<SidebarItems items={route.sidebar} />
+<div class="md:sl-hidden"><DefaultMobileMenu /></div>
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-category-fallback]')) {
+    const toggle = (event: Event) => {
+      event.preventDefault();
+      const details = link.closest('details');
+      if (details) details.open = !details.open;
+    };
+    link.addEventListener('click', toggle);
+    link.addEventListener('keydown', (event) => { if (event.key === ' ') toggle(event); });
+  }
+</script>

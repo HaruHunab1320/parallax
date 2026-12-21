@@ -97,7 +97,7 @@
       "compression@<1.8.2": "1.8.2",
       "shell-quote@<1.11.0": "1.11.0",
       "sharp@<0.35.5": "0.35.5",
-      "@docusaurus/core@3.10.2>tinypool": "2.1.2"
+      "@astrojs/starlight@0.43.3>@astrojs/mdx": "8.1.0"
     }
   }
 }

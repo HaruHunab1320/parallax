@@ -1,0 +1,8 @@
+:root { --sl-color-accent-low:#def4fc; --sl-color-accent:#177ca8; --sl-color-accent-high:#0c425d; }
+:root[data-theme='dark'] { --sl-color-accent-low:#112f40; --sl-color-accent:#35b5e9; --sl-color-accent-high:#b4e6f7; }
+.sl-markdown-content .row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.sl-markdown-content .card { border:1px solid var(--sl-color-gray-5); border-radius:.75rem; padding:1.25rem; }
+.sl-markdown-content .card__header h3 { margin-top:0; }
+.sl-markdown-content .card__footer a { display:inline-block; padding:.55rem .85rem; border:1px solid var(--sl-color-accent); border-radius:.5rem; }
+.sl-markdown-content .card__footer .button--primary { background:var(--sl-color-accent-low); }
+@media (max-width: 40rem) { .sl-markdown-content .row { grid-template-columns:1fr; } }

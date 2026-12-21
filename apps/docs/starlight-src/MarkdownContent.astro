@@ -1,0 +1,61 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+---
+<Default><slot /></Default>
+<script>
+  const charts = [...document.querySelectorAll<HTMLElement>('pre[data-mermaid="source"]')]
+    .map((source) => ({ source, node: source as HTMLElement }));
+  if (charts.length) {
+    const { default: mermaid } = await import('mermaid');
+    let revision = 0;
+    let lastTheme: 'light' | 'dark' | undefined;
+    async function renderDiagrams() {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      if (theme === lastTheme) return;
+      lastTheme = theme;
+      const run = ++revision;
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: theme === 'dark' ? 'dark' : 'base',
+        themeVariables: theme === 'dark' ? {} : {
+          background: 'transparent', primaryColor: '#fff', primaryBorderColor: '#2a9fcd',
+          primaryTextColor: '#0f1720', lineColor: '#2a9fcd', secondaryColor: '#f7f8fb',
+          tertiaryColor: '#fff', clusterBkg: 'transparent', clusterBorder: 'rgba(217, 45, 136, 0.35)',
+          noteBkgColor: '#fff', noteTextColor: '#0f1720', noteBorderColor: '#f5ed4c',
+        },
+      });
+      // Render individually so a malformed diagram never hides another diagram.
+      for (const [index, chart] of charts.entries()) {
+        try {
+          let diagram = chart.source.textContent ?? '';
+          if (/^\/docs\/enterprise\/security\/?$/.test(location.pathname)) {
+            // One legacy mTLS sequence uses an invalid bidirectional arrow.
+            // Adapt only that exact edge; leave the Markdown and exports unchanged.
+            diagram = diagram.replace(/^(\s*Agent)<->>(ControlPlane: Encrypted)$/m, '$1<<->>$2');
+          }
+          const { svg } = await mermaid.render(`parallax-mermaid-${run}-${index}`, diagram);
+          const figure = document.createElement('figure');
+          figure.className = 'parallax-mermaid';
+          figure.dataset.mermaidRendered = 'true';
+          figure.dataset.mermaidTheme = theme;
+          figure.innerHTML = svg;
+          chart.node.replaceWith(figure);
+          chart.node = figure;
+        } catch (error) {
+          chart.source.dataset.mermaidError = 'true';
+          if (chart.node !== chart.source) chart.node.replaceWith(chart.source);
+          chart.node = chart.source;
+          console.error('Parallax Mermaid render failed', error);
+        }
+      }
+    }
+    let pending = renderDiagrams();
+    new MutationObserver(() => { pending = pending.then(renderDiagrams); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+</script>
+<style is:global>
+  .parallax-mermaid { overflow:auto; text-align:center; }
+  .parallax-mermaid svg { display:block; margin-inline:auto; max-width:100%; height:auto; }
+</style>

@@ -1,0 +1,20 @@
+---
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { navLinks } from './navigation';
+---
+<nav aria-label="Site" class="nav">
+  <a href="/" aria-label="Parallax home">
+    <img class="light" src="/img/parallax-LIGHT-no-text.png" alt="Parallax Logo" />
+    <img class="dark" src="/img/parallax-DARK.png" alt="Parallax Logo" />
+  </a>
+  {navLinks.map(([label, href]) => <a href={href}>{label}</a>)}
+  <ThemeSelect />
+</nav>
+<style>
+  .nav { display:flex; align-items:center; gap:clamp(.4rem, 1.4vw, 1.25rem); height:100%; }
+  a { flex-shrink:0; text-decoration:none; font-size:var(--sl-text-sm); }
+  img { height:32px; width:auto; }
+  .dark,:global([data-theme='dark']) .light { display:none; }
+  :global([data-theme='dark']) .dark { display:block; }
+  @media (max-width:42rem) { .nav { overflow:auto; padding-right:1rem; } }
+</style>
