@@ -1,7 +1,10 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 ---
-<Default><slot /></Default>
+{/* Starlight links to #_top. Focus the content without duplicating its Markdown heading. */}
+<section id="_top" tabindex="-1" aria-label="Documentation content">
+  <Default><slot /></Default>
+</section>
 <script>
   const charts = [...document.querySelectorAll<HTMLElement>('pre[data-mermaid="source"]')]
     .map((source) => ({ source, node: source as HTMLElement }));
